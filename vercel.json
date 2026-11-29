@@ -1,1 +1,1 @@
-{"cleanUrls":true,"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}
+{"buildCommand":"bash scripts/vercel-build.sh","outputDirectory":"build/web","cleanUrls":true,"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}
