@@ -1,0 +1,64 @@
+name: Flutter CI
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format lib test
+      - run: flutter analyze
+      - run: flutter test
+  web-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build web --wasm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: juavolt-web-wasm
+          path: build/web/
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JuaVolt-Android-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [verify, android-apk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: JuaVolt-Android-APK
+          path: release
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release/app-release.apk
+          name: JuaVolt Release
