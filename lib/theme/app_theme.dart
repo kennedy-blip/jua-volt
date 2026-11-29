@@ -1,0 +1,3 @@
+import 'package:flutter/material.dart';
+enum AppThemeMode { obsidian, daylight, outage }
+class AppTheme { static ThemeData build(AppThemeMode mode){final light=mode==AppThemeMode.daylight;final c=ColorScheme.fromSeed(seedColor:light?const Color(0xff087f5b):const Color(0xffffb52e),brightness:light?Brightness.light:Brightness.dark);return ThemeData(useMaterial3:true,colorScheme:c,scaffoldBackgroundColor:light?const Color(0xffeaf2ee):const Color(0xff09111c),cardTheme:CardThemeData(color:c.surface.withValues(alpha:.9),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(18),side:BorderSide(color:c.outlineVariant.withValues(alpha:.4)))));} }
