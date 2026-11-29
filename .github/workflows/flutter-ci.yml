@@ -61,7 +61,8 @@ jobs:
         with:
           name: JuaVolt-Android-APK
           path: release
+      - run: cp release/app-release.apk release/JuaVolt.apk
       - uses: softprops/action-gh-release@v2
         with:
-          files: release/app-release.apk
+          files: release/JuaVolt.apk
           name: JuaVolt Release
